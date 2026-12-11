@@ -7,8 +7,6 @@ public class App {
         frame.setSize(800,600);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        //my try
-
         CardLayout cardLayout = new CardLayout();
         JPanel containerPanel = new JPanel(cardLayout);
 
