@@ -1,5 +1,6 @@
 import java.awt.*;
-import javax.swing.*; 
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel; 
 
 public class App {
     public static void main(String[] args) {
@@ -65,23 +66,81 @@ public class App {
         gbc.insets = new Insets(12, 8, 0, 8);
         loginTest.add(loginBtn, gbc);
 
-        JPanel homePage = new JPanel();
-        homePage.add(new JLabel("Competition Dashboard"));
-        JButton goToScheduleBtn = new JButton("View Schdule");
-        homePage.add(goToScheduleBtn);
+        //JPanel homePage = new JPanel();
+        //homePage.add(new JLabel("Competition Dashboard"));
+        //JButton goToScheduleBtn = new JButton("View Schdule");
+        //homePage.add(goToScheduleBtn);
+
+        //Dashboard Card
+        JPanel dashboardPage = new JPanel(new BorderLayout(10, 10));
+        dashboardPage.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        //Title and Logout Button
+        JPanel topBar = new JPanel(new BorderLayout());
+        topBar.add(new JLabel("Competition Dashboard"), BorderLayout.WEST);
+
+        JButton logoutBtn = new JButton("Logout");
+        logoutBtn.addActionListener(e -> System.exit(0));
+        topBar.add(logoutBtn, BorderLayout.EAST);
+        dashboardPage.add(topBar, BorderLayout.NORTH);
+
+        //Sidebar: Key buttons
+        JPanel sidebar = new JPanel(new GridLayout(0, 1, 6, 6));
+        JButton dashboardBtn = new JButton("Dashboard");
+        JButton goToScheduleBtn = new JButton("View Schedule");
+        JButton reportBtn = new JButton("Generate Report");
+        JButton notificationsBtn = new JButton("Notifications");
+
+        sidebar.add(dashboardBtn);
+        sidebar.add(goToScheduleBtn);
+        sidebar.add(reportBtn);
+        sidebar.add(notificationsBtn);
+        dashboardPage.add(sidebar, BorderLayout.WEST);
+
+        //Center Area: top action buttons and competition table
+        JPanel centerPanel = new JPanel(new BorderLayout(8, 8));
+        
+        JPanel topActions = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JButton sortBtn = new JButton("Sort Competitions by Date");
+        JButton filterBtn = new JButton("Filter Competitions");
+        JButton manageBtn = new JButton("Manage Competitions (Admin Only)");
+
+        topActions.add(sortBtn);
+        topActions.add(filterBtn);
+        topActions.add(manageBtn);
+        centerPanel.add(topActions, BorderLayout.NORTH);
+
+        String[] columns = {"Competition Name", "Deadline", "Status"};
+        DefaultTableModel tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tableModel.addRow(new Object[]{"FIU Competition", "2026-10-20", "Open"});
+        tableModel.addRow(new Object[]{"FIU Competition", "2026-10-20", "Open"});
+        tableModel.addRow(new Object[]{"FIU Competition", "2026-10-20", "Open"});
+
+        JTable competitionsTable = new JTable(tableModel);
+        centerPanel.add(new JScrollPane(competitionsTable), BorderLayout.CENTER);
+        dashboardPage.add(centerPanel, BorderLayout.CENTER);
+
+
 
         JPanel schedulePage = new JPanel();
         schedulePage.add(new JLabel("Competition Schedule"));
-        JButton backBtn = new JButton("Back to Home");
-        schedulePage.add(backBtn);
+        //JButton backBtn = new JButton("Back to Home");
+        //schedulePage.add(backBtn);
 
         containerPanel.add(loginTest, "LOGIN");
-        containerPanel.add(homePage, "HOME");
+        //containerPanel.add(homePage, "HOME");
+        containerPanel.add(dashboardPage, "DASHBOARD");
         containerPanel.add(schedulePage, "SCHEDULE");
 
-        loginBtn.addActionListener(e -> cardLayout.show(containerPanel, "HOME"));
+        loginBtn.addActionListener(e -> cardLayout.show(containerPanel, "DASHBOARD"));
         goToScheduleBtn.addActionListener(e -> cardLayout.show(containerPanel, "SCHEDULE"));
-        backBtn.addActionListener(e -> cardLayout.show(containerPanel, "HOME"));
+        //backBtn.addActionListener(e -> cardLayout.show(containerPanel, "HOME"));
 
         frame.add(containerPanel);
         frame.setVisible(true);
