@@ -133,14 +133,37 @@ public class App {
         //JButton backBtn = new JButton("Back to Home");
         //schedulePage.add(backBtn);
 
+        //MANAGEMENT PAGE
+        JPanel managePage = new JPanel(new BorderLayout(10, 10));
+        //managePage.add(new JLabel("Competition Management"));
+        managePage.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        //Top Title
+        JPanel topManage = new JPanel(new BorderLayout());
+        topManage.add(new JLabel("Competition Management"), BorderLayout.CENTER);
+        managePage.add(topManage, BorderLayout.NORTH);
+
+        //Side Bar with add, delete and return btns.
+        JPanel sideManage = new JPanel(new GridLayout(0, 1, 6, 6));
+        JButton addBtn = new JButton("Add Competition");
+        JButton deleteBtn = new JButton("Delete Competition");
+        JButton returnToDashboardBtn = new JButton("Return to Dashboard");
+        sideManage.add(addBtn);
+        sideManage.add(deleteBtn);
+        sideManage.add(returnToDashboardBtn);
+        managePage.add(sideManage, BorderLayout.WEST);
+
+
         containerPanel.add(loginTest, "LOGIN");
         //containerPanel.add(homePage, "HOME");
         containerPanel.add(dashboardPage, "DASHBOARD");
         containerPanel.add(schedulePage, "SCHEDULE");
+        containerPanel.add(managePage, "MANAGE");
 
         loginBtn.addActionListener(e -> cardLayout.show(containerPanel, "DASHBOARD"));
         goToScheduleBtn.addActionListener(e -> cardLayout.show(containerPanel, "SCHEDULE"));
         //backBtn.addActionListener(e -> cardLayout.show(containerPanel, "HOME"));
+        manageBtn.addActionListener(e -> cardLayout.show(containerPanel, "MANAGE"));
 
         frame.add(containerPanel);
         frame.setVisible(true);
