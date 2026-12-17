@@ -1,6 +1,6 @@
 import java.awt.*;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel; 
+import javax.swing.table.DefaultTableModel;
 
 public class App {
     public static void main(String[] args) {
@@ -153,6 +153,31 @@ public class App {
         sideManage.add(returnToDashboardBtn);
         managePage.add(sideManage, BorderLayout.WEST);
 
+        //Center Panel 
+        JPanel centerManage = new JPanel(new BorderLayout(8, 8));
+
+        //Search bar
+        JPanel searchBar = new JPanel(new BorderLayout(6, 0));
+        JTextField searchField = new JTextField();
+        JButton searchBtn = new JButton("Search");
+        searchBar.add(new JLabel("Search Competitions: "), BorderLayout.WEST);
+        searchBar.add(searchField, BorderLayout.CENTER);
+        searchBar.add(searchBtn, BorderLayout.EAST);
+        
+        centerManage.add(searchBar, BorderLayout.NORTH);
+
+        //Competition list below
+        DefaultListModel<String> listModel = new DefaultListModel<>();
+        listModel.addElement("FIU Competition");
+        listModel.addElement("Competition 2");
+        listModel.addElement("Competition 3");
+        
+        JList<String> competitionList = new JList<>(listModel);
+        competitionList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        centerManage.add(new JScrollPane(competitionList), BorderLayout.CENTER);
+
+        managePage.add(centerManage, BorderLayout.CENTER);
 
         containerPanel.add(loginTest, "LOGIN");
         //containerPanel.add(homePage, "HOME");
@@ -164,6 +189,7 @@ public class App {
         goToScheduleBtn.addActionListener(e -> cardLayout.show(containerPanel, "SCHEDULE"));
         //backBtn.addActionListener(e -> cardLayout.show(containerPanel, "HOME"));
         manageBtn.addActionListener(e -> cardLayout.show(containerPanel, "MANAGE"));
+        returnToDashboardBtn.addActionListener(e -> cardLayout.show(containerPanel, "DASHBOARD"));
 
         frame.add(containerPanel);
         frame.setVisible(true);
