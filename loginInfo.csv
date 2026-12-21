@@ -1,2 +1,2 @@
-username,password
-AdminTest,secret123
+username,password,role
+admin,pass123,ADMIN

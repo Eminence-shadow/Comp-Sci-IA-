@@ -185,12 +185,30 @@ public class App {
         containerPanel.add(schedulePage, "SCHEDULE");
         containerPanel.add(managePage, "MANAGE");
 
-        loginBtn.addActionListener(e -> cardLayout.show(containerPanel, "DASHBOARD"));
+        //loginBtn.addActionListener(e -> cardLayout.show(containerPanel, "DASHBOARD"));
         goToScheduleBtn.addActionListener(e -> cardLayout.show(containerPanel, "SCHEDULE"));
         //backBtn.addActionListener(e -> cardLayout.show(containerPanel, "HOME"));
         manageBtn.addActionListener(e -> cardLayout.show(containerPanel, "MANAGE"));
         returnToDashboardBtn.addActionListener(e -> cardLayout.show(containerPanel, "DASHBOARD"));
 
+        loginBtn.addActionListener(e -> {
+            String enteredUser = usernameField.getText();
+            char[] passwordChars = passwordField.getPassword();
+            String enteredPass = new String(passwordChars);
+
+            java.util.Arrays.fill(passwordChars, '\0');
+            if (Login.authenticate(enteredUser, enteredPass)) {
+                passwordField.setText("");
+                cardLayout.show(containerPanel, "DASHBOARD");
+            } 
+            else {
+                JOptionPane.showMessageDialog(
+                    frame, "Invalid username or password.", "Login Failed", 
+                    JOptionPane.ERROR_MESSAGE
+                );
+            }
+
+        });
         frame.add(containerPanel);
         frame.setVisible(true);
     }
